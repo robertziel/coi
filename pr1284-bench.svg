@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1100" height="560" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="600" fill="#1f2328">ci-image-cache lookup fix: measured times</text>
+  <text x="30" y="62" font-size="13" fill="#59636e">Bars to scale within each panel; minutes:seconds</text>
+
+  <!-- Panel 1 -->
+  <text x="30" y="105" font-size="15" font-weight="600" fill="#1f2328">1. ci-image-cache job, image already in the cache</text>
+  <text x="30" y="124" font-size="12" fill="#59636e">scale: 1 min = 60 px</text>
+  <g font-size="13" fill="#1f2328">
+    <text x="30" y="157">Before: GitHub run 48497621559</text>
+    <rect x="330" y="143" width="263" height="20" rx="3" fill="#cf222e"/>
+    <text x="601" y="158">4m23s (rebuilt)</text>
+    <text x="30" y="189">Before: GitHub run 48022455843</text>
+    <rect x="330" y="175" width="228" height="20" rx="3" fill="#cf222e"/>
+    <text x="566" y="190">3m48s (rebuilt)</text>
+    <text x="30" y="221">Before: GitHub run 48575218729</text>
+    <rect x="330" y="207" width="319" height="20" rx="3" fill="#cf222e"/>
+    <text x="657" y="222">5m19s (rebuilt)</text>
+    <text x="30" y="253">After: self-hosted runner, fix applied</text>
+    <rect x="330" y="239" width="43" height="20" rx="3" fill="#1a7f37"/>
+    <text x="381" y="254">0m43s (cache hit, no build)</text>
+  </g>
+
+  <!-- Panel 2 -->
+  <text x="30" y="315" font-size="15" font-weight="600" fill="#1f2328">2. One integration lane getting the Coi image (self-hosted runner)</text>
+  <text x="30" y="334" font-size="12" fill="#59636e">scale: 1 min = 15 px</text>
+  <g font-size="13" fill="#1f2328">
+    <text x="30" y="367">Before: lane misses, builds (container-file)</text>
+    <rect x="330" y="353" width="336" height="20" rx="3" fill="#cf222e"/>
+    <text x="674" y="368">22m25s (built)</text>
+    <text x="30" y="399">Before: lane misses, builds (incus-lts-session)</text>
+    <rect x="330" y="385" width="433" height="20" rx="3" fill="#cf222e"/>
+    <text x="771" y="400">28m51s (built)</text>
+    <text x="30" y="431">After: lane restores and imports it</text>
+    <rect x="330" y="417" width="91" height="20" rx="3" fill="#1a7f37"/>
+    <rect x="421" y="417" width="134" height="20" rx="3" fill="#4ac26b"/>
+    <text x="563" y="432">6m03s restore + 8m56s import = 14m59s</text>
+  </g>
+
+  <!-- Legend / notes -->
+  <g font-size="12" fill="#59636e">
+    <rect x="30" y="470" width="14" height="14" rx="2" fill="#cf222e"/>
+    <text x="50" y="482">image built (lookup missed)</text>
+    <rect x="250" y="470" width="14" height="14" rx="2" fill="#1a7f37"/>
+    <text x="270" y="482">image found in the cache</text>
+    <rect x="450" y="470" width="14" height="14" rx="2" fill="#4ac26b"/>
+    <text x="470" y="482">incus image import</text>
+    <text x="30" y="515">Panel 1 "before": upstream's own ci-image-cache runs, each looking up a key it never saves.</text>
+    <text x="30" y="535">Panel 2: one self-hosted box (slower network and disks than GitHub's runners), before its VM disks moved to NVMe.</text>
+  </g>
+</svg>
