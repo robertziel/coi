@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="750" viewBox="0 0 1400 750" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777"/>
+    </marker>
+    <style>
+      .m { font-family: Menlo, Consolas, "Courier New", monospace; font-weight: bold; }
+      .t { font-size: 17px; font-weight: bold; fill: #222; }
+      .s { font-size: 11.5px; fill: #444; }
+      .job { fill: #eef3fb; stroke: #5b7bb3; stroke-width: 1.5; }
+      .bad { fill: #fde3dc; stroke: #d9482b; stroke-width: 2; }
+      .good { fill: #def5e0; stroke: #2e8b3d; stroke-width: 2; }
+      .off { fill: #eeeeee; stroke: #999; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .panel { fill: #ffffff; stroke: #c5ccd8; stroke-width: 1.5; }
+      .ln { stroke: #444; stroke-width: 1.6; fill: none; }
+      .lg { stroke: #777; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="750" fill="#f6f7f9"/>
+
+  <!-- ================= PANEL 1 ================= -->
+  <rect class="panel" x="20" y="50" width="670" height="650" rx="12"/>
+  <text class="t" x="40" y="76">Before: upstream CI as on GitHub</text>
+  <text class="s" x="40" y="92" style="font-size:12.5px">(every lane builds its own image)</text>
+
+  <rect class="job" x="40" y="106" width="110" height="40" rx="8"/>
+  <text x="95" y="131" text-anchor="middle">pull request</text>
+  <path class="ln" d="M150,126 L190,126" marker-end="url(#ah)"/>
+
+  <rect class="job" x="190" y="102" width="330" height="48" rx="8"/>
+  <text class="m" x="355" y="121" text-anchor="middle">build</text>
+  <text class="s" x="355" y="139" text-anchor="middle">lint: golangci-lint, go build, test-path check · ~1 min</text>
+
+  <!-- fan-out rail -->
+  <path class="ln" d="M355,150 L355,160 L34,160 L34,493"/>
+  <path class="ln" d="M34,189 L50,189" marker-end="url(#ah)"/>
+  <path class="ln" d="M34,295 L50,295" marker-end="url(#ah)"/>
+  <path class="ln" d="M34,401 L50,401" marker-end="url(#ah)"/>
+  <path class="ln" d="M34,447 L50,447" marker-end="url(#ah)"/>
+  <path class="ln" d="M34,493 L50,493" marker-end="url(#ah)"/>
+  <text class="s" x="160" y="156" style="font-size:11px">parallel, each on its own fresh machine</text>
+
+  <rect class="job" x="50" y="172" width="610" height="34" rx="8"/>
+  <text x="64" y="194"><tspan class="m">unit-tests</tspan></text>
+
+  <rect class="job" x="50" y="220" width="610" height="150" rx="8"/>
+  <text x="64" y="240"><tspan class="m">integration</tspan><tspan> × 25 groups — each lane does:</tspan></text>
+  <rect class="job" x="62" y="252" width="132" height="50" rx="6" style="fill:#fff"/>
+  <text x="128" y="282" text-anchor="middle">install Incus</text>
+  <rect class="job" x="216" y="252" width="132" height="50" rx="6" style="fill:#fff"/>
+  <text x="282" y="274" text-anchor="middle">restore Coi image</text>
+  <text x="282" y="291" text-anchor="middle">from cache</text>
+  <rect class="bad" x="370" y="252" width="132" height="50" rx="6"/>
+  <text x="436" y="274" text-anchor="middle" style="font-weight:bold">build Coi image</text>
+  <text x="436" y="291" text-anchor="middle" style="font-weight:bold">~20–30 min</text>
+  <rect class="job" x="524" y="252" width="124" height="50" rx="6" style="fill:#fff"/>
+  <text x="586" y="282" text-anchor="middle">run tests</text>
+  <path class="ln" d="M194,277 L216,277" marker-end="url(#ah)"/>
+  <path class="ln" d="M348,277 L370,277" marker-end="url(#ah)"/>
+  <path class="ln" d="M502,277 L524,277" marker-end="url(#ah)"/>
+  <text class="s" x="436" y="320" text-anchor="middle" style="fill:#b3341a">only on cache miss</text>
+  <text x="436" y="350" text-anchor="middle" style="fill:#b3341a;font-weight:bold;font-size:14px">×25 on a cold cache</text>
+
+  <rect class="job" x="50" y="384" width="610" height="34" rx="8"/>
+  <text x="64" y="406"><tspan class="m">lima-smoke</tspan><tspan> — also restores / builds the image</tspan></text>
+
+  <rect class="job" x="50" y="430" width="610" height="34" rx="8"/>
+  <text x="64" y="452"><tspan class="m">installer-storage-arch</tspan><tspan> — runs inside an archlinux container</tspan></text>
+
+  <rect class="job" x="50" y="476" width="610" height="34" rx="8"/>
+  <text x="64" y="498"><tspan class="m">macos-unit-tests</tspan><tspan> — macOS runner</tspan></text>
+
+  <path class="ln" d="M355,510 L355,532" marker-end="url(#ah)"/>
+  <text class="s" x="365" y="526">needs all of the above</text>
+  <rect class="job" x="50" y="532" width="610" height="40" rx="8" style="fill:#e6e6f2"/>
+  <text x="355" y="557" text-anchor="middle"><tspan class="m">ci-success</tspan><tspan> (gate)</tspan></text>
+
+  <rect x="40" y="598" width="630" height="64" rx="8" fill="#fff8e1" stroke="#b8962e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="355" y="624" text-anchor="middle"><tspan>Separate workflow </tspan><tspan class="m">ci-image-cache.yml</tspan><tspan> builds the image</tspan></text>
+  <text x="355" y="644" text-anchor="middle">once on push to master, but its lookup never finds that entry (#1282)</text>
+
+  <!-- ================= PANEL 2 ================= -->
+  <rect class="panel" x="710" y="50" width="670" height="650" rx="12"/>
+  <text class="t" x="730" y="76">After: this PR</text>
+  <text class="s" x="880" y="76" style="font-size:12.5px">(prepare once, then fan out)</text>
+
+  <rect class="job" x="730" y="115" width="90" height="40" rx="8"/>
+  <text x="775" y="140" text-anchor="middle">pull request</text>
+  <path class="ln" d="M820,135 L845,135" marker-end="url(#ah)"/>
+  <path class="ln" d="M775,115 L775,98 L1227,98 L1227,105" marker-end="url(#ah)"/>
+
+  <rect class="job" x="845" y="105" width="230" height="60" rx="8"/>
+  <text class="m" x="960" y="130" text-anchor="middle">build</text>
+  <text class="s" x="960" y="149" text-anchor="middle">lint, go build, test-path check</text>
+
+  <rect class="good" x="1095" y="105" width="265" height="60" rx="8"/>
+  <text x="1227" y="125" text-anchor="middle"><tspan class="m">prepare-coi-image</tspan><tspan style="font-weight:bold;fill:#1d6b2a">  NEW</tspan></text>
+  <text class="s" x="1227" y="142" text-anchor="middle">as ci-image-cache.yml&apos;s save job</text>
+  <text class="s" x="1227" y="157" text-anchor="middle">cache lookup → build only on miss → save</text>
+  <text class="s" x="1000" y="97" style="font-size:11px" text-anchor="middle">in parallel at the start</text>
+
+  <!-- rails -->
+  <path class="ln" d="M960,165 L960,182 L738,182 L738,467"/>
+  <path class="ln" d="M1227,165 L1227,182 L1350,182 L1350,467"/>
+  <path class="ln" d="M738,217 L760,217" marker-end="url(#ah)"/>
+  <path class="ln" d="M738,263 L760,263" marker-end="url(#ah)"/>
+  <path class="ln" d="M738,309 L760,309" marker-end="url(#ah)"/>
+  <path class="ln" d="M738,388 L760,388" marker-end="url(#ah)"/>
+  <path class="ln" d="M738,467 L760,467" marker-end="url(#ah)"/>
+  <path class="ln" d="M1350,388 L1330,388" marker-end="url(#ah)"/>
+  <path class="ln" d="M1350,467 L1330,467" marker-end="url(#ah)"/>
+
+  <rect class="job" x="760" y="200" width="570" height="34" rx="8"/>
+  <text x="774" y="222"><tspan class="m">unit-tests</tspan><tspan> — needs build</tspan></text>
+
+  <rect class="job" x="760" y="246" width="570" height="34" rx="8"/>
+  <text x="774" y="268"><tspan class="m">installer-storage-arch</tspan><tspan> — needs build</tspan></text>
+
+  <rect class="job" x="760" y="292" width="570" height="34" rx="8"/>
+  <text x="774" y="314"><tspan class="m">macos-unit-tests</tspan><tspan> — needs build (unchanged)</tspan></text>
+
+  <rect class="job" x="760" y="338" width="570" height="100" rx="8"/>
+  <text x="774" y="357"><tspan class="m">integration</tspan><tspan> × 25 — needs build + prepare-coi-image</tspan></text>
+  <rect class="job" x="775" y="366" width="160" height="40" rx="6" style="fill:#fff"/>
+  <text x="855" y="391" text-anchor="middle">install Incus</text>
+  <rect class="good" x="965" y="366" width="160" height="40" rx="6"/>
+  <text x="1045" y="383" text-anchor="middle">restore Coi image</text>
+  <text x="1045" y="398" text-anchor="middle">from cache</text>
+  <rect class="job" x="1155" y="366" width="160" height="40" rx="6" style="fill:#fff"/>
+  <text x="1235" y="391" text-anchor="middle">run tests</text>
+  <path class="ln" d="M935,386 L965,386" marker-end="url(#ah)"/>
+  <path class="ln" d="M1125,386 L1155,386" marker-end="url(#ah)"/>
+  <text x="1045" y="428" text-anchor="middle" style="fill:#1d6b2a;font-weight:bold;font-size:13px">restore only — no image build</text>
+
+  <rect class="job" x="760" y="450" width="570" height="34" rx="8"/>
+  <text x="774" y="472"><tspan class="m">lima-smoke</tspan><tspan> — needs build + prepare-coi-image · </tspan><tspan style="fill:#1d6b2a;font-weight:bold">restore only</tspan></text>
+
+  <path class="ln" d="M1045,484 L1045,512" marker-end="url(#ah)"/>
+  <text class="s" x="1055" y="504">needs the same jobs as before</text>
+  <rect class="job" x="760" y="512" width="570" height="40" rx="8" style="fill:#e6e6f2"/>
+  <text x="1045" y="537" text-anchor="middle"><tspan class="m">ci-success</tspan><tspan> (gate)</tspan></text>
+
+  <rect x="730" y="598" width="630" height="64" rx="8" fill="#eaf7ec" stroke="#2e8b3d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1045" y="624" text-anchor="middle">Image is prepared once (cache hit: no build; miss: build once, save).</text>
+  <text x="1045" y="644" text-anchor="middle">Lanes that need it restore it; if prepare failed, they build it as before.</text>
+
+  <!-- ================= LEGEND ================= -->
+  <text x="20" y="732" style="font-weight:bold;font-size:12px">Legend</text>
+  <rect class="bad" x="80" y="721" width="22" height="14" rx="3"/>
+  <text class="s" x="108" y="732">expensive image build</text>
+  <rect class="good" x="260" y="721" width="22" height="14" rx="3"/>
+  <text class="s" x="288" y="732">new / restore only</text>
+  <path class="ln" d="M420,728 L450,728" marker-end="url(#ah)"/>
+  <text class="s" x="458" y="732">needs / flows to</text>
+  <text class="m s" x="600" y="732" style="font-size:11.5px">monospace</text>
+  <text class="s" x="670" y="732">= job id</text>
+</svg>
